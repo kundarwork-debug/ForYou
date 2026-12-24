@@ -48,7 +48,6 @@ function HomePage() {
     return undefined;
   }, []);
   const track = useRef(null);
-  const cardRefs = useRef([]);
   const [filter, setFilter] = useState("all");
   const [canPrev, setCanPrev] = useState(false);
   const [canNext, setCanNext] = useState(true);
@@ -139,7 +138,7 @@ function HomePage() {
             </div>
           </div>
           <div className="fy-cards-track" id="cards-track" ref={track}>
-            {visibleCards.map((card,index) => <a className="fy-card" data-category={card.category} href={card.href} key={card.href} ref={node => { cardRefs.current[index] = node; }}>
+            {visibleCards.map((card,index) => <a className="fy-card" data-category={card.category} href={card.href} key={card.href}>
               <div className={`fy-card-art fy-theme-${card.theme}`}><div className="fy-card-mini"><small>{card.eyebrow}</small><strong>{card.title}<br /><em>{card.accent}</em></strong><small>{card.foot}</small></div></div>
               <div className="fy-card-copy"><span className="fy-card-tag">{card.tag}</span><h3>{card.name}</h3><p>{card.description}</p><span className="fy-card-link">{card.action} <span aria-hidden="true">↗</span></span></div>
             </a>)}
@@ -157,7 +156,7 @@ function HomePage() {
               <li><span className="material-symbols-outlined" aria-hidden="true">imagesmode</span><span>Include personal photos to make the letter feel unmistakably yours.</span></li>
               <li><span className="material-symbols-outlined" aria-hidden="true">link</span><span>Generate a single clean link to share over WhatsApp, text, or email.</span></li>
             </ul>
-            <a className="fy-btn fy-btn-primary" href="/custom-letter.html">Start writing a custom letter <span aria-hidden="true">↗</span></a>
+            <a className="fy-btn fy-btn-primary" href={legacyBase + "/custom-letter.html"}>Start writing a custom letter <span aria-hidden="true">↗</span></a>
           </div>
         </div>
       </section>
@@ -172,7 +171,7 @@ function HomePage() {
         </div>
       </section>
 
-      <section className="fy-closing"><div className="fy-container"><div className="fy-closing-panel"><div><Eyebrow>Go on, make someone’s day</Eyebrow><h2>Got someone <em>in mind?</em></h2><p>There’s a blank page and a curated card collection waiting to become theirs.</p></div><div className="fy-closing-actions"><a className="fy-btn fy-btn-cream" href="/custom-letter.html">Write a custom letter <span aria-hidden="true">↗</span></a><a className="fy-btn fy-btn-ghost-light" href="/wishes.html">Browse all cards</a></div></div></div></section>
+      <section className="fy-closing"><div className="fy-container"><div className="fy-closing-panel"><div><Eyebrow>Go on, make someone’s day</Eyebrow><h2>Got someone <em>in mind?</em></h2><p>There’s a blank page and a curated card collection waiting to become theirs.</p></div><div className="fy-closing-actions"><a className="fy-btn fy-btn-cream" href="/custom-letter.html">Write a custom letter <span aria-hidden="true">↗</span></a><a className="fy-btn fy-btn-ghost-light" href={legacyBase + "/wishes.html"}>Browse all cards</a></div></div></div></section>
     </main>
   );
 }
