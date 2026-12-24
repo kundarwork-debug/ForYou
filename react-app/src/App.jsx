@@ -1,10 +1,11 @@
 import { Link, Route, Routes } from "react-router-dom";
 
+const legacyBase = "https://foryou-kohl.vercel.app";
 const legacyPages = [
-  { title: "Home", path: "/", legacy: "../index.html", description: "The original landing page and occasion highlights." },
-  { title: "Card Library", path: "/wishes", legacy: "../wishes.html", description: "Browse greeting cards by occasion." },
-  { title: "Custom Letter", path: "/custom-letter", legacy: "../custom-letter.html", description: "Create and share a personal keepsake letter." },
-  { title: "About the Developer", path: "/about-developer", legacy: "../about-developer.html", description: "Learn about the person behind For You." },
+  { title: "Home", path: "/", legacy: legacyBase + "/", description: "The original landing page and occasion highlights." },
+  { title: "Card Library", path: "/wishes", legacy: legacyBase + "/wishes.html", description: "Browse greeting cards by occasion." },
+  { title: "Custom Letter", path: "/custom-letter", legacy: legacyBase + "/custom-letter.html", description: "Create and share a personal keepsake letter." },
+  { title: "About the Developer", path: "/about-developer", legacy: legacyBase + "/about-developer.html", description: "Learn about the person behind For You." },
 ];
 
 function Header() {
