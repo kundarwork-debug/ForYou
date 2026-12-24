@@ -1,0 +1,24 @@
+name: React app build
+on:
+  push:
+    branches:
+      - migration/react-foundation
+  pull_request:
+    branches:
+      - main
+    paths:
+      - "react-app/**"
+  workflow_dispatch:
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: react-app
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - run: npm install
+      - run: npm run build
