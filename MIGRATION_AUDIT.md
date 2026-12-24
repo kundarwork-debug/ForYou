@@ -86,3 +86,23 @@ Recommended order:
 ## 6. Scope of this initial migration commit
 
 This commit adds only the isolated React/Vite foundation. It does not replace the existing home page, alter Firebase configuration/rules, remove legacy pages, change the live deployment, or modify any production URL.
+
+## 7. Homepage migration progress (24 December 2026)
+
+Completed in `react-app/src/HomePage.jsx`:
+- Rebuilt the original homepage sections in React: hero, promise strip, occasions, featured collection, custom-letter spotlight, how-it-works steps and closing CTA.
+- Preserved all six featured card designs and their original destinations.
+- Replaced imperative DOM filtering/carousel handlers with React state, refs, effects and responsive scroll controls.
+- Reused the original homepage page stylesheet and shared design tokens instead of redesigning the visual system.
+- Rebuilt the shared responsive navigation, footer, live Firestore share counter and floating note helper in React.
+- Preserved the visit notification endpoint and 30-minute localStorage cooldown.
+- Kept existing card library, custom-letter, developer and individual greeting-card pages available on the current live site while those pages await migration.
+
+Build verification:
+- Added GitHub Actions workflow `.github/workflows/react-build.yml`.
+- CI completed `npm install` and `npm run build` successfully for the React app (run 51518309423).
+
+Known migration boundary:
+- The two homepage editorial photographs are temporarily loaded from the existing live site. They should be copied into the React app's public assets before production cutover.
+- The new React homepage is not deployed to production. The original root `index.html` remains unchanged.
+- Existing HTML page URLs remain on the current live deployment until their React equivalents are implemented and validated.
