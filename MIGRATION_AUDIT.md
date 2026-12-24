@@ -25,8 +25,9 @@ Production remains unchanged; migration is isolated in react-app/.
 - Existing production URL remains unchanged. No Vercel root-directory switch or production deployment was performed.
 
 ## Verification still required
-- Run the full Vite production build and inspect CI result for this commit.
+- GitHub Actions completed `npm install` and `npm run build` successfully for commit 21dfcd6a2052b97c1113686bb6198fe17bc01906.
 - Browser-test each route at desktop/mobile widths, all card themes, Firebase anonymous auth, Firestore write/read, Storage uploads, clipboard/share API and legacy html routes.
 - Confirm Vercel preview build/root directory before production cutover.
 - The React about page is a concise replacement presentation; compare its content against the complete original developer page before production cutover.
 - The card templates share React interaction logic and retain separate theme classes; visual parity should be checked against each original page.
+\n\nAbout-page content and layout have also been aligned to the original developer page, including the project-support link, FY monogram panel, and three project values.\n
