@@ -1,3 +1,4 @@
+import React from "react";
 import {useEffect,useMemo,useState} from "react";
 import {Link,useLocation,useParams} from "react-router-dom";
 const items=[["birthday","Birthday","birthday-wishes","A Birthday Surprise","A heartfelt birthday journey."],["festivals","Festivals","diwali-wishes","Diwali · Classic","A warm festive greeting."],["festivals","Festivals","diwali-wishes-02","Diwali · Night Sky","A deep-blue festive design."],["festivals","Festivals","diwali-wishes-03","Diwali · Floral","A floral Diwali card."],["festivals","Festivals","holi-wishes","Holi","A colourful wish."],["festivals","Festivals","rakhi-wishes","Rakhi Letter","A personal sibling note."],["festivals","Festivals","raksha-bandhan","A Thread of Love","A second Rakhi design."]];
