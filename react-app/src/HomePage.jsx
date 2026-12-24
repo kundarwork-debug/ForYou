@@ -1,27 +1,52 @@
 import { useEffect, useMemo, useRef, useState } from "react";
 import "./home.css";
 
+const legacyBase = "https://foryou-kohl.vercel.app";
+
 const cards = [
-  { category: "birthday", theme: "birthday", eyebrow: "A day to shine", title: "Happy", accent: "Birthday!", foot: "Wishes · Surprise · Joy", tag: "Birthday · Interactive", name: "A Birthday Surprise", description: "A heartfelt birthday journey with warm wishes and a surprise gift reveal.", href: "/cards/birthday-wishes.html", action: "Open this card" },
-  { category: "festival", theme: "classic", eyebrow: "Festival of lights", title: "Happy", accent: "Diwali", foot: "Light · Joy · Peace", tag: "Diwali · Classic", name: "A Traditional Diwali Wish", description: "A warm festive design paired with timeless wishes for home and family.", href: "/cards/diwali-wishes.html", action: "Personalise this card" },
-  { category: "festival", theme: "night", eyebrow: "A sky full of wishes", title: "Happy", accent: "Diwali", foot: "✦　✧　✦", tag: "Diwali · Midnight", name: "A Night of a Thousand Lights", description: "A deep midnight palette with a subtle sparkle and modern festive mood.", href: "/cards/diwali-wishes-02.html", action: "Personalise this card" },
-  { category: "festival", theme: "floral", eyebrow: "With love & light", title: "Happy", accent: "Diwali", foot: "❀　✧　❀", tag: "Diwali · Floral", name: "A Little Diwali, A Lot of Love", description: "A soft ivory-and-terracotta greeting crafted for close friends and loved ones.", href: "/cards/diwali-wishes-03.html", action: "Personalise this card" },
-  { category: "festival", theme: "holi", eyebrow: "Festival of colours", title: "Happy", accent: "Holi", foot: "Colour · Joy · Laughter", tag: "Holi · Vibrant", name: "A Splash of Happiness", description: "A bright, playful greeting full of colour, laughter, and togetherness.", href: "/cards/holi-wishes.html", action: "Personalise this card" },
-  { category: "festival", theme: "rakhi", eyebrow: "A lasting bond", title: "Happy", accent: "Rakhi", foot: "Siblings · Memories", tag: "Raksha Bandhan", name: "A Thread of Love", description: "A heartfelt wish celebrating shared memories and the bond between siblings.", href: "/cards/raksha-bandhan.html", action: "Personalise this card" },
+  { category: "birthday", theme: "birthday", eyebrow: "A day to shine", title: "Happy", accent: "Birthday!", foot: "Wishes · Surprise · Joy", tag: "Birthday · Interactive", name: "A Birthday Surprise", description: "A heartfelt birthday journey with warm wishes and a surprise gift reveal.", href: legacyBase + "/cards/birthday-wishes.html", action: "Open this card" },
+  { category: "festival", theme: "classic", eyebrow: "Festival of lights", title: "Happy", accent: "Diwali", foot: "Light · Joy · Peace", tag: "Diwali · Classic", name: "A Traditional Diwali Wish", description: "A warm festive design paired with timeless wishes for home and family.", href: legacyBase + "/cards/diwali-wishes.html", action: "Personalise this card" },
+  { category: "festival", theme: "night", eyebrow: "A sky full of wishes", title: "Happy", accent: "Diwali", foot: "✦　✧　✦", tag: "Diwali · Midnight", name: "A Night of a Thousand Lights", description: "A deep midnight palette with a subtle sparkle and modern festive mood.", href: legacyBase + "/cards/diwali-wishes-02.html", action: "Personalise this card" },
+  { category: "festival", theme: "floral", eyebrow: "With love & light", title: "Happy", accent: "Diwali", foot: "❀　✧　❀", tag: "Diwali · Floral", name: "A Little Diwali, A Lot of Love", description: "A soft ivory-and-terracotta greeting crafted for close friends and loved ones.", href: legacyBase + "/cards/diwali-wishes-03.html", action: "Personalise this card" },
+  { category: "festival", theme: "holi", eyebrow: "Festival of colours", title: "Happy", accent: "Holi", foot: "Colour · Joy · Laughter", tag: "Holi · Vibrant", name: "A Splash of Happiness", description: "A bright, playful greeting full of colour, laughter, and togetherness.", href: legacyBase + "/cards/holi-wishes.html", action: "Personalise this card" },
+  { category: "festival", theme: "rakhi", eyebrow: "A lasting bond", title: "Happy", accent: "Rakhi", foot: "Siblings · Memories", tag: "Raksha Bandhan", name: "A Thread of Love", description: "A heartfelt wish celebrating shared memories and the bond between siblings.", href: legacyBase + "/cards/raksha-bandhan.html", action: "Personalise this card" },
 ];
 
 const occasions = [
-  ["cake", "Birthday", "Ready to send", true, "/wishes.html#birthday"],
-  ["wb_twilight", "Festivals", "5 designs ready", true, "/wishes.html#festivals"],
-  ["favorite", "Love notes", "Coming soon", false, "/wishes.html#love-notes"],
-  ["celebration", "Anniversary", "Coming soon", false, "/wishes.html#anniversary"],
-  ["volunteer_activism", "Thank you", "Coming soon", false, "/wishes.html#thank-you"],
-  ["diversity_1", "Wedding", "Coming soon", false, "/wishes.html#wedding"],
+  ["cake", "Birthday", "Ready to send", true, legacyBase + "/wishes.html#birthday"],
+  ["wb_twilight", "Festivals", "5 designs ready", true, legacyBase + "/wishes.html#festivals"],
+  ["favorite", "Love notes", "Coming soon", false, legacyBase + "/wishes.html#love-notes"],
+  ["celebration", "Anniversary", "Coming soon", false, legacyBase + "/wishes.html#anniversary"],
+  ["volunteer_activism", "Thank you", "Coming soon", false, legacyBase + "/wishes.html#thank-you"],
+  ["diversity_1", "Wedding", "Coming soon", false, legacyBase + "/wishes.html#wedding"],
 ];
 
 function Eyebrow({ children }) { return <span className="fy-eyebrow">{children}</span>; }
 
 function HomePage() {
+  useEffect(() => {
+    document.title = "For You — Digital Greeting Cards & Custom Letters";
+    const storageKey = "foryou_visit_notice_at";
+    const cooldown = 30 * 60 * 1000;
+    try {
+      const now = Date.now();
+      const previous = Number(localStorage.getItem(storageKey) || 0);
+      if (previous && now - previous < cooldown) return undefined;
+      localStorage.setItem(storageKey, String(now));
+    } catch {
+      if (window.__foryouVisitNoticeSent) return undefined;
+      window.__foryouVisitNoticeSent = true;
+    }
+    let referrer = "";
+    try { referrer = document.referrer ? new URL(document.referrer).hostname : ""; } catch {}
+    fetch("https://foryou-bot-api.kundar-work.workers.dev/api/visit", {
+      method: "POST",
+      headers: { "Content-Type": "text/plain;charset=UTF-8" },
+      body: JSON.stringify({ page: window.location.pathname, title: document.title.slice(0, 100), referrer, visitedAt: new Date().toISOString() }),
+      keepalive: true
+    }).catch(() => {});
+    return undefined;
+  }, []);
   const track = useRef(null);
   const cardRefs = useRef([]);
   const [filter, setFilter] = useState("all");
@@ -71,7 +96,7 @@ function HomePage() {
             <p className="fy-hero-lead">For the birthday you want to remember, the festival across miles, or a quiet hello out of the blue. Choose a ready-made card or craft a custom letter with your memories and photos.</p>
             <div className="fy-hero-actions">
               <a className="fy-btn fy-btn-primary" href="#designs">Explore card designs <span aria-hidden="true">↗</span></a>
-              <a className="fy-btn fy-btn-secondary" href="/custom-letter.html">Write a custom letter</a>
+              <a className="fy-btn fy-btn-secondary" href={legacyBase + "/custom-letter.html"}>Write a custom letter</a>
             </div>
             <p className="fy-hero-note">No sign-up needed. Personalise in minutes and share a private link.</p>
           </div>
@@ -119,7 +144,7 @@ function HomePage() {
               <div className="fy-card-copy"><span className="fy-card-tag">{card.tag}</span><h3>{card.name}</h3><p>{card.description}</p><span className="fy-card-link">{card.action} <span aria-hidden="true">↗</span></span></div>
             </a>)}
           </div>
-          <div className="fy-collection-footer"><p>Want to explore every occasion in one view?</p><a className="fy-btn fy-btn-secondary" href="/wishes.html">Browse full card library <span aria-hidden="true">→</span></a></div>
+          <div className="fy-collection-footer"><p>Want to explore every occasion in one view?</p><a className="fy-btn fy-btn-secondary" href={legacyBase + "/wishes.html"}>Browse full card library <span aria-hidden="true">→</span></a></div>
         </div>
       </section>
 
