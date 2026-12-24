@@ -3,274 +3,1335 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <meta name="theme-color" content="#f7f3eb">
-  <meta name="description" content="Create thoughtful digital greeting cards for birthdays, festivals, love and every little moment worth celebrating.">
+  <meta name="theme-color" content="#f4efe6">
+  <meta name="description" content="Create thoughtful digital greeting cards and custom keepsake letters for birthdays, festivals, love notes and every moment worth celebrating.">
   <link rel="icon" type="image/svg+xml" href="logo.svg">
-  <title>For You — Make Every Moment Feel Special</title>
-  <link rel="stylesheet" href="common.css">
+  <title>For You — Digital Greeting Cards &amp; Custom Letters</title>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&family=Playfair+Display:ital,wght@0,500;0,600;0,700;1,500;1,600&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:ital,wght@0,500;0,600;0,700;1,500;1,600&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:opsz,wght,FILL,GRAD@24,400,0,0">
+  <link rel="stylesheet" href="common.css">
   <style>
-    :root{--ink:#26313a;--muted:#72766f;--paper:#f7f3eb;--cream:#fffdf8;--line:#e7dfd1;--navy:#354d61;--gold:#b58b50;--rose:#c77c72}
-    *{box-sizing:border-box}
-    html{scroll-behavior:smooth;scroll-padding-top:110px}
-    body{margin:0;background:var(--paper);color:var(--ink);font-family:'DM Sans',sans-serif}
-    #header-container{position:sticky;top:0;z-index:100;width:100%;padding:0;background:#f4efe5;border-bottom:1px solid #ded5c6}
-    .site-header{position:relative;width:100%;padding:0}
-    .site-header .header-container{width:100%;max-width:none;min-height:70px;margin:0;padding:10px max(4%,calc((100% - 1160px)/2));display:flex;align-items:center;justify-content:space-between;gap:18px;border:0;border-radius:0;background:#f4efe5;box-shadow:none}
-    .brand-logo{display:inline-flex;align-items:center;gap:10px;color:var(--ink);text-decoration:none;flex:none}
-    .brand-mark{display:grid;place-items:center;width:40px;height:40px;border-radius:12px;background:var(--navy);color:#fffdf8;font:700 21px 'Playfair Display',serif}
-    .brand-wordmark{display:flex;flex-direction:column;color:var(--ink);font:700 20px/1 'Playfair Display',serif}
-    .brand-wordmark small{margin-top:5px;color:#888477;font:700 7px 'DM Sans',sans-serif;letter-spacing:.16em}
-    .site-header .nav-links{display:flex;align-items:center;gap:4px;margin-left:auto;padding:4px;border:0;background:transparent}
-    .site-header .nav-link{padding:10px 13px;border-radius:9px;color:#6f716d;font:700 11px 'DM Sans',sans-serif;text-decoration:none}
-    .site-header .nav-link:hover,.site-header .nav-link.active{background:#f2eee5;color:var(--navy)}
-    .site-header .header-cta{display:inline-flex;align-items:center;gap:8px;padding:12px 16px;border-radius:10px;background:var(--navy);color:#fffdf8;font:700 11px 'DM Sans',sans-serif;text-decoration:none;white-space:nowrap;box-shadow:none}
-    .site-header .header-cta:hover{background:#263c50;transform:translateY(-1px)}
-    main{width:min(96%,1500px);margin:0 auto}
-    .hero{position:relative;display:grid;grid-template-columns:1.05fr .95fr;align-items:center;gap:50px;min-height:550px;padding:62px 0 70px}
-    .hero-copy{position:relative;z-index:2}
-    .eyebrow{display:inline-flex;align-items:center;gap:9px;color:#987546;font-size:9px;font-weight:800;letter-spacing:.19em;text-transform:uppercase}
-    .eyebrow:before{content:"";width:24px;height:1px;background:#b58b50}
-    .hero h1{max-width:620px;margin:22px 0 18px;font:600 clamp(45px,6vw,74px)/1.04 'Playfair Display',Georgia,serif;letter-spacing:-.045em}
-    .hero h1 em{color:#71899a;font-weight:500}
-    .hero-copy>p{max-width:490px;color:var(--muted);font-size:14px;line-height:1.9}
-    .hero-actions{display:flex;align-items:center;gap:18px;margin-top:28px}
-    .button-main{display:inline-flex;align-items:center;gap:15px;padding:14px 18px;border:1px solid var(--navy);border-radius:9px;background:var(--navy);color:#fffdf8;text-decoration:none;font-size:11px;font-weight:800;transition:.2s}
-    .button-main:hover{transform:translateY(-2px);background:#263c50}
-    .text-link{color:#657482;text-decoration:none;font-size:11px;font-weight:700}
-    .text-link:hover{text-decoration:underline;text-underline-offset:4px}
-    .hero-note{margin-top:32px;color:#969084;font-size:9px;font-weight:700;letter-spacing:.13em;text-transform:uppercase}
-    .hero-visual{position:relative;min-height:420px;display:grid;place-items:center}
-    .hero-orbit{position:absolute;width:min(92%,420px);aspect-ratio:1;border:1px solid #ded1bb;border-radius:50%;background:radial-gradient(circle,#eee5d6 0,#f2ecdf 55%,rgba(247,243,235,0) 72%)}
-    .hero-card{position:relative;z-index:2;width:min(68%,290px);min-height:355px;padding:30px 25px;border:1px solid #d8c7a8;background:#fffdf8;box-shadow:0 25px 60px rgba(53,43,27,.17);transform:rotate(3deg);text-align:center}
-    .hero-card:before{content:"";position:absolute;inset:8px;border:1px solid #eee5d7;pointer-events:none}
-    .hero-card-top{display:flex;justify-content:space-between;color:#a38b67;font-size:8px;font-weight:700;letter-spacing:.14em}
-    .hero-card-art{margin:35px 0 15px;color:#bd9660;font-size:37px}
-    .hero-card h2{margin:0;color:#344451;font:600 36px/1.08 'Playfair Display',serif}
-    .hero-card h2 em{color:#a47e4e;font-weight:500}
-    .hero-card p{margin:20px 0 0;color:#8c867b;font:italic 12px 'Playfair Display',serif}
-    .hero-sticker{position:absolute;z-index:3;right:1%;bottom:9%;display:grid;place-items:center;width:95px;height:95px;border:1px solid #cbb48f;border-radius:50%;background:#f7f3eb;color:#8d744f;text-align:center;font:italic 12px/1.35 'Playfair Display',serif;transform:rotate(8deg)}
-    .hero-spark{position:absolute;color:#b58b50;font-size:24px}
-    .hero-spark.one{top:13%;left:12%}.hero-spark.two{right:10%;top:19%;font-size:17px}
-    .trust-strip{display:flex;align-items:center;justify-content:center;gap:32px;padding:18px 10px;border-top:1px solid var(--line);border-bottom:1px solid var(--line);color:#79796f;font-size:10px;font-weight:700}
-    .trust-strip span{display:inline-flex;align-items:center;gap:8px}.trust-strip .material-symbols-outlined{color:#a68759;font-size:17px}
-    .section{padding:86px 0}
-    .section-heading{display:flex;align-items:end;justify-content:space-between;gap:24px;margin-bottom:30px}
-    .section-heading h2{margin:12px 0 0;font:600 clamp(31px,4.2vw,47px)/1.1 'Playfair Display',serif;letter-spacing:-.035em}
-    .section-heading h2 em{color:#71899a;font-weight:500}
-    .section-heading p{max-width:340px;margin:0 0 4px;color:var(--muted);font-size:12px;line-height:1.8}
-    .occasion-grid{display:grid;grid-template-columns:repeat(6,1fr);gap:13px}
-    .occasion{position:relative;display:flex;min-height:145px;flex-direction:column;align-items:center;justify-content:center;gap:12px;padding:18px 10px;border:1px solid var(--line);border-radius:13px;background:rgba(255,253,248,.7);color:var(--ink);text-align:center;text-decoration:none;transition:transform .2s,border-color .2s,box-shadow .2s}
-    .occasion:hover{transform:translateY(-4px);border-color:#cdbb9c;box-shadow:0 12px 26px rgba(53,43,27,.07)}
-    .occasion .material-symbols-outlined{display:grid;place-items:center;width:48px;height:48px;border-radius:15px;background:#f0e9dc;color:#627b8e;font-size:25px}
-    .occasion strong{font-size:11px}
-    .occasion small{color:#9a8b75;font-size:8px;font-weight:700;letter-spacing:.08em;text-transform:uppercase}
-    .occasion.available .material-symbols-outlined{background:#e9eee7;color:#667c65}
-    .section-tint{margin:0 calc((92vw - min(92vw,1160px))/ -2);padding:75px max(4%,calc((100vw - 1160px)/2));background:#f0ece3}
-    .featured-grid{display:grid;grid-template-columns:1.1fr .9fr;gap:22px}
-    .featured-card{display:grid;grid-template-columns:1fr 1fr;min-height:330px;overflow:hidden;border:1px solid #ded5c6;border-radius:14px;background:#fffdf8;text-decoration:none;color:inherit;transition:transform .2s,box-shadow .2s}
-    .featured-card:hover{transform:translateY(-4px);box-shadow:0 18px 38px rgba(53,43,27,.1)}
-    .featured-art{display:grid;place-items:center;min-height:330px;padding:25px;background:radial-gradient(ellipse at 50% 40%,#44405b,#26283c 65%,#1b2031)}
-    .mini-greeting{width:75%;min-height:255px;display:flex;flex-direction:column;align-items:center;justify-content:center;padding:20px;border:1px solid #c6a36a;color:#f5e9cc;text-align:center;background:linear-gradient(145deg,#3c3a52,#202437);box-shadow:0 15px 35px #11172988}
-    .mini-greeting .symbol{font-size:34px;color:#edc77c}
-    .mini-greeting small{margin-top:12px;color:#e0c58d;font-size:7px;font-weight:700;letter-spacing:.18em}
-    .mini-greeting strong{margin-top:9px;font:600 32px/.98 'Playfair Display',serif}
-    .mini-greeting em{color:#edc77c;font-weight:500}
-    .mini-greeting span:last-child{margin-top:14px;color:#e6dece;font-size:8px}
-    .featured-copy{display:flex;flex-direction:column;align-items:flex-start;justify-content:center;padding:clamp(22px,3vw,40px)}
-    .tag{color:#987546;font-size:8px;font-weight:800;letter-spacing:.15em;text-transform:uppercase}
-    .featured-copy h3{margin:13px 0 10px;font:600 clamp(25px,3vw,35px)/1.1 'Playfair Display',serif}
-    .featured-copy p{color:var(--muted);font-size:11px;line-height:1.85}
-    .card-link{display:inline-flex;gap:14px;margin-top:22px;padding-bottom:7px;border-bottom:1px solid #c5b18e;color:#526c80;font-size:9px;font-weight:800;letter-spacing:.08em}
-    .side-feature{display:flex;flex-direction:column;justify-content:space-between;padding:30px;border:1px solid #ded5c6;border-radius:14px;background:#e7e1d5}
-    .side-feature .quote-mark{color:#b49a70;font:64px/.6 'Playfair Display',serif}
-    .side-feature h3{margin:25px 0 12px;font:500 clamp(24px,3vw,34px)/1.2 'Playfair Display',serif}
-    .side-feature h3 em{color:#71899a}
-    .side-feature p{color:#74766f;font-size:11px;line-height:1.8}
-    .side-feature .side-foot{margin-top:28px;color:#8d795b;font-size:8px;font-weight:800;letter-spacing:.14em}
-    .how-grid{display:grid;grid-template-columns:repeat(3,1fr);border-top:1px solid #ded5c6;border-bottom:1px solid #ded5c6}
-    .how-step{padding:27px 25px 28px 0}
-    .how-step+.how-step{padding-left:25px;border-left:1px solid #ded5c6}
-    .how-number{color:#aa8959;font:italic 14px 'Playfair Display',serif}
-    .how-icon{display:block;margin:23px 0 13px;color:#637c8f;font-size:24px}
-    .how-step h3{margin:0 0 8px;font:600 21px 'Playfair Display',serif}
-    .how-step p{max-width:250px;color:var(--muted);font-size:11px;line-height:1.8}
-    .closing{display:flex;align-items:center;justify-content:space-between;gap:25px;padding:25px 0 85px}
-    .closing h2{max-width:650px;margin:13px 0 10px;font:600 clamp(32px,4.6vw,52px)/1.1 'Playfair Display',serif;letter-spacing:-.035em}
-    .closing h2 em{color:#71899a;font-weight:500}
-    .closing p{color:var(--muted);font-size:12px}
-    #footer-container{margin-top:auto}
-    @media(max-width:850px){.site-header .header-container{width:94%;gap:10px}.site-header .nav-link{padding:9px 8px;font-size:10px}.hero{gap:20px;min-height:490px}.occasion-grid{grid-template-columns:repeat(3,1fr)}.featured-grid{grid-template-columns:1fr}.side-feature{min-height:230px}.featured-card{min-height:300px}}
-    @media(max-width:620px){#header-container{padding-bottom:6px}.site-header .header-container{min-height:62px;padding:8px 11px;flex-wrap:wrap}.site-header .nav-links{order:3;flex:1 0 100%;justify-content:center;margin:0;padding:2px 0 0;border-top:1px solid #eee7dc}.site-header .nav-link{padding:8px 10px;font-size:10px}.site-header .header-cta{padding:10px 12px;font-size:10px}.brand-mark{width:35px;height:35px}.brand-wordmark{font-size:18px}.hero{grid-template-columns:1fr;gap:0;padding:48px 0 35px}.hero h1{font-size:clamp(43px,12vw,60px)}.hero-copy>p{font-size:12px}.hero-visual{min-height:340px}.hero-card{min-height:285px;width:68%}.hero-card h2{font-size:31px}.hero-sticker{width:78px;height:78px;font-size:10px}.trust-strip{flex-wrap:wrap;gap:12px 20px;font-size:9px}.section{padding:65px 0}.section-heading{align-items:flex-start;flex-direction:column;gap:10px}.occasion-grid{grid-template-columns:repeat(2,1fr);gap:10px}.occasion{min-height:128px}.section-tint{margin:0 -4.35vw;padding:60px 4.35vw}.featured-card{grid-template-columns:1fr}.featured-art{min-height:260px}.mini-greeting{min-height:215px;width:70%}.featured-copy{padding:25px}.how-grid{grid-template-columns:1fr}.how-step,.how-step+.how-step{padding:22px 0;border-left:0}.how-step+.how-step{border-top:1px solid #ded5c6}.how-icon{margin:13px 0 8px}.closing{align-items:flex-start;flex-direction:column;padding:15px 0 65px}}
-    @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*,*:before,*:after{transition-duration:.01ms!important;animation-duration:.01ms!important;animation-iteration-count:1!important}}
-
-    body{background:#f4efe5;background-image:radial-gradient(rgba(109,91,64,.055) .55px,transparent .55px);background-size:5px 5px}
-    #header-container{background:#f4efe5;backdrop-filter:none;border-bottom:1px solid #ded5c6}
-    .site-header .header-container{border-radius:0;background:#f4efe5;box-shadow:none;border-color:transparent}
-    .brand-mark{border-radius:50%;background:#6c7c70}
-    .site-header .header-cta,.button-main{border-radius:3px;background:#586e60;border-color:#586e60}
-    .site-header .header-cta:hover,.button-main:hover{background:#435849}
-    .hero{min-height:510px}.hero h1{font-size:clamp(45px,5.8vw,68px);letter-spacing:-.055em}
-    .eyebrow{letter-spacing:.12em;font-weight:700}.eyebrow:before{width:14px}
-    .hero-orbit{width:min(84%,390px);border:0;border-radius:47% 53% 58% 42%;background:#e9e0d0;transform:rotate(-8deg)}
-    .hero-card{border:1px solid #d6c7ad;box-shadow:7px 10px 0 rgba(180,158,124,.12),0 16px 35px rgba(53,43,27,.1);transform:rotate(-2.5deg);background:#fffdf6}
-    .hero-card:before{inset:10px;border-style:dashed;border-color:#e7dcc8}.hero-sticker{border-radius:46% 54% 52% 48%;border-style:dashed;background:#f4efe5;transform:rotate(5deg)}.hero-spark{display:none}
-    .trust-strip{justify-content:flex-start;gap:9px;flex-wrap:wrap;border:0;padding:16px 0 18px;color:#777164;font:italic 16px 'Playfair Display',serif}
-    .trust-strip span:first-child{color:#596f60}.trust-strip span+span{font-size:12px;font-family:'DM Sans',sans-serif;font-style:normal}
-    .section{padding:72px 0}.section-heading{margin-bottom:25px}.section-heading h2{letter-spacing:-.045em}
-    .occasion-grid{grid-template-columns:repeat(3,1fr);gap:0;border-top:1px solid #ded5c6;border-left:1px solid #ded5c6}
-    .occasion{min-height:104px;flex-direction:row;justify-content:flex-start;gap:14px;padding:15px 17px;border:0;border-right:1px solid #ded5c6;border-bottom:1px solid #ded5c6;border-radius:0;background:rgba(255,253,248,.32);text-align:left}
-    .occasion:hover{transform:none;background:#fbf8f0;box-shadow:none}.occasion .material-symbols-outlined{width:36px;height:36px;border-radius:50%;background:#e9e4d8;color:#687b6b;font-size:20px}
-    .occasion strong{font:600 15px 'Playfair Display',serif}.occasion small{display:none}.occasion.available{background:#e9eee7}
-    .section-tint{background:#ebe5d9}.featured-card{border-radius:3px;box-shadow:3px 4px 0 rgba(180,158,124,.1)}
-    .featured-card:hover{transform:translateY(-2px);box-shadow:3px 7px 0 rgba(180,158,124,.12)}.featured-art{background:#d8d5c8}
-    .mini-greeting{background:#34483b;border:1px solid #c4ae80;box-shadow:5px 7px 0 rgba(50,58,44,.14);transform:rotate(1.5deg)}
-    .side-feature{border-radius:3px;background:#e3ddcf}.how-grid,.how-step+.how-step{border-color:#d7cdbd}.how-step h3{font-size:23px}
-    .closing{border-top:1px solid #ded5c6}
-    @media(max-width:620px){.occasion-grid{grid-template-columns:repeat(2,1fr)}.occasion{min-height:88px;padding:12px}.trust-strip{font-size:14px}.section{padding:58px 0}}
-
-
-    /* Clearer page hierarchy: distinguish the page canvas from each content area. */
-    body{background:#e9e2d5;background-image:none;color:#303a32}
-    #header-container{background:#f8f5ee;border-bottom:1px solid #d8cebd}
-    .site-header .header-container{background:#f8f5ee}
-    main{position:relative}
-    .hero{margin:28px 0 22px;padding:clamp(32px,5vw,62px);background:#f9f6ee;border:1px solid #ddd3c2;box-shadow:0 4px 18px rgba(54,47,35,.045)}
-    .hero-copy>p{color:#5f6259}
-    .hero-note{color:#777568}
-    .hero-orbit{background:#e7e0d1}
-    .hero-card{background:#fffefa;box-shadow:0 5px 18px rgba(53,43,27,.13);border-color:#cdbb9b}
-    .hero-sticker{background:#f2ecdf}
-    .trust-strip{margin:0 0 20px;padding:22px 26px;background:#e0e8dc;border:1px solid #ccd7c7;color:#4d5b4b}
-    .trust-strip span:first-child{color:#405c45}
-    .section{margin:22px 0;padding:clamp(32px,5vw,58px);background:#f9f6ee;border:1px solid #ddd3c2}
-    .section-heading p{color:#5f6259}
-    .occasion-grid{background:#e5ddcf}
-    .occasion{background:#fffdf8;color:#303a32}
-    .occasion:hover{background:#f5f0e5}
-    .occasion .material-symbols-outlined{background:#e8e4d8;color:#536b56}
-    .occasion.available{background:#e2eadf}
-    .occasion.available .material-symbols-outlined{background:#cddbc9;color:#405c45}
-    .section-tint{margin:22px calc((92vw - min(92vw,1160px))/ -2);padding:clamp(38px,5vw,68px) max(4%,calc((100vw - 1160px)/2));background:#e2e8de;border-top:1px solid #cbd5c5;border-bottom:1px solid #cbd5c5}
-    .section-tint .section-heading p{color:#566254}
-    .featured-card{background:#fffefa;border-color:#cbd3c5;box-shadow:0 4px 14px rgba(45,58,43,.08)}
-    .featured-art{background:#d6dfd1}
-    .mini-greeting{background:#34483b}
-    .featured-copy p{color:#5d6258}
-    .card-link{color:#49654d;border-color:#9cac91}
-    .side-feature{background:#f8f4e9;border-color:#d8cdb9}
-    .side-feature h3{color:#34483b}
-    .side-feature p{color:#5f6259}
-    .how-grid{background:#f3efe5;border-color:#d8cebd}
-    .how-step h3{color:#34483b}
-    .how-step p{color:#5f6259}
-    .closing{margin:22px 0 48px;padding:clamp(28px,4vw,48px);background:#34483b;color:#fffaf0;border:1px solid #34483b}
-    .closing .eyebrow{color:#e2c991}
-    .closing .eyebrow:before{background:#c9ad76}
-    .closing h2,.closing p{color:#fffaf0}
-    .closing h2 em{color:#e2c991}
-    .closing .button-main{background:#f5eddd;border-color:#f5eddd;color:#34483b}
-    .closing .button-main:hover{background:#e7dcc7}
-    @media(max-width:620px){
-      .hero{margin-top:14px;padding:28px 20px}
-      .section{margin:14px 0;padding:28px 20px}
-      .section-tint{margin:14px -4.35vw;padding:42px 4.35vw}
-      .closing{margin:14px 0 32px;padding:28px 20px}
+    /* ================= PAGE LAYOUT & RHYTHM ================= */
+    .fy-main {
+      width: 100%;
+      flex: 1;
     }
 
+    .fy-container {
+      width: 100%;
+      max-width: var(--fy-max);
+      margin: 0 auto;
+      padding: 0 var(--fy-gutter);
+    }
+
+    .fy-eyebrow {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      color: var(--fy-brass);
+      font-size: 11px;
+      font-weight: 700;
+      letter-spacing: 0.16em;
+      text-transform: uppercase;
+    }
+
+    .fy-eyebrow::before {
+      content: "";
+      width: 20px;
+      height: 1px;
+      background: var(--fy-brass);
+    }
+
+    .fy-btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 9px;
+      min-height: 48px;
+      padding: 0 22px;
+      border: 1px solid transparent;
+      border-radius: 8px;
+      text-decoration: none;
+      font-family: var(--fy-sans);
+      font-size: 14px;
+      font-weight: 700;
+      letter-spacing: -0.01em;
+      cursor: pointer;
+      white-space: nowrap;
+      transition: transform 0.2s ease, background-color 0.2s ease, border-color 0.2s ease, box-shadow 0.2s ease;
+    }
+
+    .fy-btn-primary {
+      background: var(--fy-forest);
+      color: #fffdf8;
+      border-color: var(--fy-forest);
+    }
+
+    .fy-btn-primary:hover,
+    .fy-btn-primary:focus-visible {
+      background: var(--fy-forest-hover);
+      border-color: var(--fy-forest-hover);
+      transform: translateY(-2px);
+      box-shadow: 0 10px 24px rgba(31, 48, 42, 0.16);
+    }
+
+    .fy-btn-secondary {
+      background: transparent;
+      color: var(--fy-ink);
+      border-color: var(--fy-line-strong);
+    }
+
+    .fy-btn-secondary:hover,
+    .fy-btn-secondary:focus-visible {
+      background: var(--fy-surface);
+      border-color: var(--fy-forest);
+      transform: translateY(-2px);
+    }
+
+    /* ================= HERO ================= */
+    .fy-hero {
+      padding: clamp(44px, 6vw, 84px) 0 clamp(48px, 6vw, 76px);
+      background: var(--fy-canvas);
+    }
+
+    .fy-hero-grid {
+      display: grid;
+      grid-template-columns: minmax(0, 1.05fr) minmax(0, 0.95fr);
+      gap: clamp(36px, 5vw, 72px);
+      align-items: center;
+    }
+
+    .fy-hero-copy h1 {
+      margin: 18px 0 20px;
+      color: var(--fy-ink);
+      font-family: var(--fy-serif);
+      font-size: clamp(42px, 5.4vw, 68px);
+      font-weight: 600;
+      line-height: 1.06;
+      letter-spacing: -0.03em;
+    }
+
+    .fy-hero-copy h1 em {
+      color: var(--fy-sage);
+      font-style: italic;
+      font-weight: 500;
+    }
+
+    .fy-hero-lead {
+      max-width: 510px;
+      margin: 0;
+      color: var(--fy-muted);
+      font-size: 16.5px;
+      line-height: 1.72;
+    }
+
+    .fy-hero-actions {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 12px;
+      margin-top: 30px;
+    }
+
+    .fy-hero-note {
+      margin: 26px 0 0;
+      color: var(--fy-subtle);
+      font-size: 13px;
+      line-height: 1.5;
+    }
+
+    /* Hero Editorial Print Frame */
+    .fy-hero-media {
+      position: relative;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+    }
+
+    .fy-photo-frame {
+      position: relative;
+      width: 100%;
+      padding: 12px;
+      background: var(--fy-surface);
+      border: 1px solid var(--fy-line);
+      border-radius: 6px;
+      box-shadow: var(--fy-shadow-lg);
+    }
+
+    .fy-photo-frame img {
+      display: block;
+      width: 100%;
+      aspect-ratio: 4 / 3;
+      object-fit: cover;
+      border-radius: 3px;
+    }
+
+    .fy-photo-caption {
+      position: absolute;
+      left: -18px;
+      bottom: 24px;
+      max-width: 240px;
+      padding: 14px 18px;
+      background: var(--fy-surface);
+      border: 1px solid var(--fy-line-strong);
+      border-radius: 6px;
+      box-shadow: var(--fy-shadow-md);
+    }
+
+    .fy-photo-caption span {
+      display: block;
+      color: var(--fy-brass);
+      font-size: 10px;
+      font-weight: 700;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+    }
+
+    .fy-photo-caption strong {
+      display: block;
+      margin-top: 5px;
+      color: var(--fy-ink);
+      font-family: var(--fy-serif);
+      font-size: 16px;
+      font-weight: 600;
+      font-style: italic;
+      line-height: 1.3;
+    }
+
+    /* ================= PROMISE STRIP ================= */
+    .fy-promises {
+      background: var(--fy-surface);
+      border-top: 1px solid var(--fy-line);
+      border-bottom: 1px solid var(--fy-line);
+    }
+
+    .fy-promises-grid {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 24px;
+      padding: 26px 0;
+    }
+
+    .fy-promise {
+      display: flex;
+      align-items: flex-start;
+      gap: 14px;
+    }
+
+    .fy-promise .material-symbols-outlined {
+      flex: 0 0 38px;
+      display: grid;
+      place-items: center;
+      width: 38px;
+      height: 38px;
+      border-radius: 10px;
+      background: var(--fy-sage-tint);
+      color: var(--fy-forest);
+      font-size: 20px;
+    }
+
+    .fy-promise strong {
+      display: block;
+      color: var(--fy-ink);
+      font-size: 14px;
+      font-weight: 700;
+    }
+
+    .fy-promise span {
+      display: block;
+      margin-top: 2px;
+      color: var(--fy-muted);
+      font-size: 13px;
+      line-height: 1.5;
+    }
+
+    /* ================= SECTION HEADERS ================= */
+    .fy-section {
+      padding: clamp(60px, 7vw, 96px) 0;
+    }
+
+    .fy-section--surface {
+      background: var(--fy-surface);
+      border-top: 1px solid var(--fy-line);
+      border-bottom: 1px solid var(--fy-line);
+    }
+
+    .fy-section--sage {
+      background: var(--fy-sage-tint);
+      border-top: 1px solid var(--fy-sage-border);
+      border-bottom: 1px solid var(--fy-sage-border);
+    }
+
+    .fy-section-head {
+      display: flex;
+      align-items: flex-end;
+      justify-content: space-between;
+      gap: 24px;
+      margin-bottom: 36px;
+    }
+
+    .fy-section-head h2 {
+      margin: 12px 0 0;
+      color: var(--fy-ink);
+      font-family: var(--fy-serif);
+      font-size: clamp(32px, 4vw, 46px);
+      font-weight: 600;
+      line-height: 1.1;
+      letter-spacing: -0.03em;
+    }
+
+    .fy-section-head h2 em {
+      color: var(--fy-sage);
+      font-style: italic;
+      font-weight: 500;
+    }
+
+    .fy-section-head p {
+      max-width: 390px;
+      margin: 0;
+      color: var(--fy-muted);
+      font-size: 15px;
+      line-height: 1.65;
+    }
+
+    /* ================= OCCASIONS ================= */
+    .fy-occasions-grid {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 16px;
+    }
+
+    .fy-occasion {
+      display: flex;
+      align-items: center;
+      gap: 16px;
+      padding: 20px 22px;
+      background: var(--fy-surface);
+      border: 1px solid var(--fy-line);
+      border-radius: 12px;
+      color: var(--fy-ink);
+      text-decoration: none;
+      transition: transform 0.2s ease, border-color 0.2s ease, box-shadow 0.2s ease;
+    }
+
+    .fy-occasion:hover,
+    .fy-occasion:focus-visible {
+      transform: translateY(-3px);
+      border-color: var(--fy-sage);
+      box-shadow: var(--fy-shadow-md);
+    }
+
+    .fy-occasion-icon {
+      flex: 0 0 48px;
+      display: grid;
+      place-items: center;
+      width: 48px;
+      height: 48px;
+      border-radius: 12px;
+      background: var(--fy-canvas);
+      color: var(--fy-forest);
+      font-size: 24px;
+    }
+
+    .fy-occasion.is-ready .fy-occasion-icon {
+      background: var(--fy-sage-tint);
+      color: var(--fy-forest);
+    }
+
+    .fy-occasion-body {
+      flex: 1;
+      min-width: 0;
+    }
+
+    .fy-occasion-body strong {
+      display: block;
+      font-family: var(--fy-serif);
+      font-size: 19px;
+      font-weight: 600;
+      line-height: 1.2;
+      color: var(--fy-ink);
+    }
+
+    .fy-occasion-meta {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      margin-top: 4px;
+      font-size: 12px;
+      font-weight: 600;
+      color: var(--fy-muted);
+    }
+
+    .fy-occasion.is-ready .fy-occasion-meta {
+      color: var(--fy-forest);
+    }
+
+    .fy-occasion-meta i {
+      width: 6px;
+      height: 6px;
+      border-radius: 50%;
+      background: var(--fy-line-strong);
+      display: inline-block;
+    }
+
+    .fy-occasion.is-ready .fy-occasion-meta i {
+      background: var(--fy-sage);
+    }
+
+    .fy-occasion-arrow {
+      color: var(--fy-brass);
+      font-size: 18px;
+      transition: transform 0.2s ease;
+    }
+
+    .fy-occasion:hover .fy-occasion-arrow {
+      transform: translateX(3px);
+    }
+
+    /* ================= CARD COLLECTION SHOWCASE ================= */
+    .fy-collection-toolbar {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+      margin-bottom: 24px;
+    }
+
+    .fy-filters {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+
+    .fy-filter-btn {
+      padding: 8px 16px;
+      border: 1px solid rgba(31, 48, 42, 0.16);
+      border-radius: 999px;
+      background: rgba(255, 253, 248, 0.65);
+      color: var(--fy-ink-soft);
+      font-size: 13px;
+      font-weight: 600;
+      cursor: pointer;
+      transition: background-color 0.2s ease, color 0.2s ease, border-color 0.2s ease;
+    }
+
+    .fy-filter-btn:hover {
+      background: var(--fy-surface);
+      border-color: var(--fy-forest);
+    }
+
+    .fy-filter-btn.is-active {
+      background: var(--fy-forest);
+      border-color: var(--fy-forest);
+      color: #fffdf8;
+    }
+
+    .fy-carousel-controls {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .fy-arrow-btn {
+      display: grid;
+      place-items: center;
+      width: 40px;
+      height: 40px;
+      border: 1px solid rgba(31, 48, 42, 0.2);
+      border-radius: 50%;
+      background: var(--fy-surface);
+      color: var(--fy-ink);
+      cursor: pointer;
+      transition: background-color 0.2s ease, border-color 0.2s ease, transform 0.2s ease;
+    }
+
+    .fy-arrow-btn:hover:not(:disabled) {
+      background: var(--fy-forest);
+      border-color: var(--fy-forest);
+      color: #fffdf8;
+      transform: translateY(-1px);
+    }
+
+    .fy-arrow-btn:disabled {
+      opacity: 0.4;
+      cursor: not-allowed;
+    }
+
+    .fy-cards-track {
+      display: flex;
+      gap: 20px;
+      overflow-x: auto;
+      scroll-snap-type: x mandatory;
+      scroll-behavior: smooth;
+      padding: 4px 2px 14px;
+      scrollbar-width: none;
+    }
+
+    .fy-cards-track::-webkit-scrollbar {
+      display: none;
+    }
+
+    .fy-card {
+      flex: 0 0 calc((100% - 40px) / 3);
+      min-width: 280px;
+      display: flex;
+      flex-direction: column;
+      background: var(--fy-surface);
+      border: 1px solid var(--fy-sage-border);
+      border-radius: 12px;
+      overflow: hidden;
+      color: inherit;
+      text-decoration: none;
+      scroll-snap-align: start;
+      transition: transform 0.22s ease, box-shadow 0.22s ease, border-color 0.22s ease;
+    }
+
+    .fy-card[hidden] {
+      display: none !important;
+    }
+
+    .fy-card:hover,
+    .fy-card:focus-visible {
+      transform: translateY(-4px);
+      border-color: var(--fy-forest);
+      box-shadow: var(--fy-shadow-md);
+    }
+
+    .fy-card-art {
+      display: grid;
+      place-items: center;
+      min-height: 230px;
+      padding: 22px;
+    }
+
+    .fy-card-mini {
+      width: 78%;
+      min-height: 184px;
+      padding: 18px 14px;
+      border: 1px solid currentColor;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+    }
+
+    .fy-card-mini small {
+      font-size: 9px;
+      font-weight: 700;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+    }
+
+    .fy-card-mini strong {
+      margin: 12px 0;
+      font-family: var(--fy-serif);
+      font-size: 32px;
+      font-weight: 600;
+      line-height: 1;
+    }
+
+    .fy-card-mini em {
+      font-style: italic;
+      font-weight: 500;
+    }
+
+    /* Card theme surfaces */
+    .fy-theme-birthday {
+      background: radial-gradient(circle at 50% 18%, #795b84, #2d213a 76%);
+      color: #fff2e2;
+    }
+    .fy-theme-birthday .fy-card-mini { border-color: #e9c77e; }
+    .fy-theme-birthday em { color: #f2c8d2; }
+
+    .fy-theme-classic {
+      background: radial-gradient(circle, #48435d, #202437);
+      color: #f4e6c9;
+    }
+    .fy-theme-classic .fy-card-mini { border-color: #c8a66a; }
+    .fy-theme-classic em { color: #edc77c; }
+
+    .fy-theme-night {
+      background: #101b35;
+      color: #fff0cf;
+    }
+    .fy-theme-night .fy-card-mini {
+      background: linear-gradient(145deg, #2b4269, #152544);
+      border-color: #e7bd6b;
+    }
+    .fy-theme-night em { color: #f4c56a; }
+
+    .fy-theme-floral {
+      background: #e5d5bd;
+      color: #5b4231;
+    }
+    .fy-theme-floral .fy-card-mini {
+      background: #fff8e9;
+      border-color: #b78d60;
+      box-shadow: 5px 6px 0 rgba(169, 139, 104, 0.28);
+    }
+    .fy-theme-floral em { color: #a45a3e; }
+
+    .fy-theme-holi {
+      background: radial-gradient(circle at 20% 20%, #f1b0c7, #f6d78b 45%, #a6d3c6);
+      color: #58364f;
+    }
+    .fy-theme-holi .fy-card-mini {
+      background: #fff8ef;
+      border-color: #bd6b91;
+    }
+    .fy-theme-holi em { color: #c04a81; }
+
+    .fy-theme-rakhi {
+      background: linear-gradient(145deg, #f3d6d2, #f8ead8);
+      color: #623e46;
+    }
+    .fy-theme-rakhi .fy-card-mini {
+      background: #fff8ed;
+      border-color: #b98571;
+    }
+    .fy-theme-rakhi em { color: #a24a5c; }
+
+    .fy-card-copy {
+      display: flex;
+      flex: 1;
+      flex-direction: column;
+      padding: 20px 22px 22px;
+    }
+
+    .fy-card-tag {
+      color: var(--fy-brass);
+      font-size: 10.5px;
+      font-weight: 700;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+    }
+
+    .fy-card-copy h3 {
+      margin: 8px 0 8px;
+      color: var(--fy-ink);
+      font-family: var(--fy-serif);
+      font-size: 22px;
+      font-weight: 600;
+      line-height: 1.2;
+    }
+
+    .fy-card-copy p {
+      margin: 0;
+      color: var(--fy-muted);
+      font-size: 13.5px;
+      line-height: 1.6;
+    }
+
+    .fy-card-link {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      margin-top: auto;
+      padding-top: 16px;
+      color: var(--fy-forest);
+      font-size: 12.5px;
+      font-weight: 700;
+      letter-spacing: 0.02em;
+    }
+
+    .fy-collection-footer {
+      margin-top: 22px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 14px;
+    }
+
+    .fy-collection-footer p {
+      margin: 0;
+      color: var(--fy-ink-soft);
+      font-size: 14px;
+    }
+
+    /* ================= CUSTOM LETTER SPOTLIGHT ================= */
+    .fy-split {
+      display: grid;
+      grid-template-columns: minmax(0, 0.95fr) minmax(0, 1.05fr);
+      gap: clamp(32px, 5vw, 68px);
+      align-items: center;
+    }
+
+    .fy-split-copy h2 {
+      margin: 14px 0 16px;
+      color: var(--fy-ink);
+      font-family: var(--fy-serif);
+      font-size: clamp(32px, 4vw, 46px);
+      font-weight: 600;
+      line-height: 1.1;
+      letter-spacing: -0.03em;
+    }
+
+    .fy-split-copy h2 em {
+      color: var(--fy-terracotta);
+      font-style: italic;
+      font-weight: 500;
+    }
+
+    .fy-split-copy > p {
+      margin: 0;
+      color: var(--fy-muted);
+      font-size: 15.5px;
+      line-height: 1.75;
+    }
+
+    .fy-feature-list {
+      list-style: none;
+      margin: 26px 0 30px;
+      padding: 0;
+      display: grid;
+      gap: 14px;
+    }
+
+    .fy-feature-list li {
+      display: flex;
+      align-items: flex-start;
+      gap: 12px;
+      color: var(--fy-ink-soft);
+      font-size: 14.5px;
+      line-height: 1.5;
+    }
+
+    .fy-feature-list .material-symbols-outlined {
+      color: var(--fy-terracotta);
+      font-size: 20px;
+      margin-top: 1px;
+    }
+
+    /* ================= HOW IT WORKS ================= */
+    .fy-steps {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 0;
+      border-top: 1px solid var(--fy-line);
+      border-bottom: 1px solid var(--fy-line);
+    }
+
+    .fy-step {
+      padding: 34px 30px 34px 0;
+    }
+
+    .fy-step + .fy-step {
+      padding-left: 30px;
+      border-left: 1px solid var(--fy-line);
+    }
+
+    .fy-step-num {
+      color: var(--fy-brass);
+      font-family: var(--fy-serif);
+      font-size: 15px;
+      font-style: italic;
+      font-weight: 600;
+    }
+
+    .fy-step .material-symbols-outlined {
+      display: inline-grid;
+      place-items: center;
+      width: 44px;
+      height: 44px;
+      margin: 18px 0 14px;
+      border-radius: 12px;
+      background: var(--fy-canvas);
+      color: var(--fy-forest);
+      font-size: 22px;
+    }
+
+    .fy-step h3 {
+      margin: 0 0 10px;
+      color: var(--fy-ink);
+      font-family: var(--fy-serif);
+      font-size: 24px;
+      font-weight: 600;
+    }
+
+    .fy-step p {
+      margin: 0;
+      max-width: 300px;
+      color: var(--fy-muted);
+      font-size: 14.5px;
+      line-height: 1.7;
+    }
+
+    /* ================= CLOSING CTA ================= */
+    .fy-closing {
+      padding: clamp(52px, 6vw, 76px) 0;
+      background: var(--fy-canvas);
+    }
+
+    .fy-closing-panel {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 32px;
+      padding: clamp(34px, 5vw, 58px);
+      background: var(--fy-forest);
+      color: #fffdf8;
+      border-radius: 16px;
+      box-shadow: var(--fy-shadow-lg);
+    }
+
+    .fy-closing-panel .fy-eyebrow {
+      color: var(--fy-brass-light);
+    }
+
+    .fy-closing-panel .fy-eyebrow::before {
+      background: var(--fy-brass-light);
+    }
+
+    .fy-closing-panel h2 {
+      margin: 14px 0 12px;
+      font-family: var(--fy-serif);
+      font-size: clamp(32px, 4.2vw, 50px);
+      font-weight: 600;
+      line-height: 1.08;
+      letter-spacing: -0.03em;
+      color: #fffdf8;
+    }
+
+    .fy-closing-panel h2 em {
+      color: var(--fy-brass-light);
+      font-style: italic;
+      font-weight: 500;
+    }
+
+    .fy-closing-panel p {
+      margin: 0;
+      max-width: 460px;
+      color: #d7dfd4;
+      font-size: 15.5px;
+      line-height: 1.65;
+    }
+
+    .fy-closing-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px;
+      flex-shrink: 0;
+    }
+
+    .fy-btn-cream {
+      background: #f5ede0;
+      color: var(--fy-forest);
+      border-color: #f5ede0;
+    }
+
+    .fy-btn-cream:hover,
+    .fy-btn-cream:focus-visible {
+      background: #fffdf8;
+      border-color: #fffdf8;
+      transform: translateY(-2px);
+    }
+
+    .fy-btn-ghost-light {
+      background: transparent;
+      color: #fffdf8;
+      border-color: rgba(255, 253, 248, 0.35);
+    }
+
+    .fy-btn-ghost-light:hover,
+    .fy-btn-ghost-light:focus-visible {
+      background: rgba(255, 253, 248, 0.1);
+      border-color: #fffdf8;
+      transform: translateY(-2px);
+    }
+
+    /* ================= RESPONSIVE ================= */
+    @media (max-width: 980px) {
+      .fy-hero-grid,
+      .fy-split {
+        grid-template-columns: 1fr;
+      }
+
+      .fy-photo-caption {
+        left: 16px;
+        bottom: 16px;
+      }
+
+      .fy-occasions-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+      }
+
+      .fy-card {
+        flex: 0 0 calc((100% - 20px) / 2);
+      }
+
+      .fy-closing-panel {
+        flex-direction: column;
+        align-items: flex-start;
+      }
+    }
+
+    @media (max-width: 720px) {
+      .fy-promises-grid {
+        grid-template-columns: 1fr;
+        gap: 18px;
+        padding: 22px 0;
+      }
+
+      .fy-section-head {
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 12px;
+        margin-bottom: 26px;
+      }
+
+      .fy-steps {
+        grid-template-columns: 1fr;
+      }
+
+      .fy-step,
+      .fy-step + .fy-step {
+        padding: 26px 0;
+        border-left: 0;
+      }
+
+      .fy-step + .fy-step {
+        border-top: 1px solid var(--fy-line);
+      }
+    }
+
+    @media (max-width: 560px) {
+      .fy-hero {
+        padding: 32px 0 42px;
+      }
+
+      .fy-hero-lead {
+        font-size: 15.5px;
+      }
+
+      .fy-hero-actions .fy-btn {
+        width: 100%;
+      }
+
+      .fy-photo-caption {
+        position: static;
+        max-width: none;
+        width: 100%;
+        margin-top: 12px;
+      }
+
+      .fy-occasions-grid {
+        grid-template-columns: 1fr;
+        gap: 12px;
+      }
+
+      .fy-card {
+        flex: 0 0 84%;
+        min-width: 260px;
+      }
+
+      .fy-closing-panel {
+        padding: 30px 22px;
+      }
+
+      .fy-closing-actions,
+      .fy-closing-actions .fy-btn {
+        width: 100%;
+      }
+    }
   </style>
 </head>
 <body>
   <div id="header-container"></div>
 
-  <main id="top">
-    <section class="hero">
-      <div class="hero-copy">
-        <span class="eyebrow">FOR THE PEOPLE YOU THINK ABOUT</span>
-        <h1>Some things are<br>better said with <em>letters.</em></h1>
-        <p>For the birthday you nearly forgot, the friend who needs cheering up, or someone you just want to say hello to. Put your thoughts into words, make it personal, and send a little piece of your heart.</p>
-        <div class="hero-actions">
-          <a class="button-main" href="#occasions">Write a letter <span aria-hidden="true">↗</span></a>
-          <a class="text-link" href="#how-it-works">How it works ↓</a>
+  <main class="fy-main" id="top">
+    <!-- Hero -->
+    <section class="fy-hero">
+      <div class="fy-container fy-hero-grid">
+        <div class="fy-hero-copy">
+          <span class="fy-eyebrow">For the people you think about</span>
+          <h1>Some things are<br>better said with <em>letters.</em></h1>
+          <p class="fy-hero-lead">For the birthday you want to remember, the festival across miles, or a quiet hello out of the blue. Choose a ready-made card or craft a custom letter with your memories and photos.</p>
+          <div class="fy-hero-actions">
+            <a class="fy-btn fy-btn-primary" href="#designs">Explore card designs <span aria-hidden="true">↗</span></a>
+            <a class="fy-btn fy-btn-secondary" href="custom-letter.html">Write a custom letter</a>
+          </div>
+          <p class="fy-hero-note">No sign-up needed. Personalise in minutes and share a private link.</p>
         </div>
-        <p class="hero-note">No big occasion needed. A small hello counts, too.</p>
-      </div>
-      <div class="hero-visual" aria-label="A greeting card illustration">
-        <div class="hero-orbit"></div>
-        <span class="hero-spark one" aria-hidden="true">✳</span>
-        <span class="hero-spark two" aria-hidden="true">✦</span>
-        <div class="hero-card">
-          <div class="hero-card-top"><span>JUST BECAUSE</span><span>✧</span></div>
-          <div class="hero-card-art">✿</div>
-          <h2>Thought of<br><em>you</em> today.</h2>
-          <p>Wish you were here. — me</p>
-        </div>
-        <div class="hero-sticker">folded with care<br>sent with love<br>♡</div>
-      </div>
-    </section>
 
-    <div class="trust-strip" aria-label="A note from For You"><span>“I saw this and thought of you.”</span><span>That is reason enough to send a card.</span></div>
-
-    <section class="section" id="occasions">
-      <div class="section-heading">
-        <div><span class="eyebrow">START WITH A REASON</span><h2>What’s the occasion?</h2></div>
-        <p>Big day, little day, or no particular day at all. There’s usually someone worth writing to.</p>
-      </div>
-      <div class="occasion-grid">
-        <a class="occasion available" href="wishes.html#birthday"><span class="material-symbols-outlined">cake</span><strong>Birthday</strong><small>Explore birthday wishes</small></a>
-        <a class="occasion available" href="wishes.html#love-notes"><span class="material-symbols-outlined">favorite</span><strong>Love notes</strong><small>Explore love notes</small></a>
-        <a class="occasion available" href="wishes.html#anniversary"><span class="material-symbols-outlined">celebration</span><strong>Anniversary</strong><small>Explore anniversary wishes</small></a>
-        <a class="occasion available" href="wishes.html#thank-you"><span class="material-symbols-outlined">volunteer_activism</span><strong>Thank you</strong><small>Explore thank-you cards</small></a>
-        <a class="occasion available" href="wishes.html#wedding"><span class="material-symbols-outlined">diversity_1</span><strong>Wedding</strong><small>Explore wedding wishes</small></a>
-        <a class="occasion available" href="wishes.html#festivals"><span class="material-symbols-outlined">wb_twilight</span><strong>Festivals</strong><small>Choose a festival card</small></a>
-      </div>
-    </section>
-
-    <section class="section-tint" id="designs">
-      <div class="section-heading">
-        <div><span class="eyebrow">THE FOR YOU COLLECTION · 5 DESIGNS</span><h2>A card for every little moment.</h2></div>
-        <p>Explore our growing collection. Pick a design, make it personal, and send a little happiness.</p>
-      </div>
-<div class="home-card-showcase" aria-label="Explore all five For You greeting cards">
-        <div class="home-card-track">
-          <a class="home-slide" href="cards/diwali-wishes.html"><div class="home-slide-art classic"><div class="home-slide-mini"><small>THE FESTIVAL OF LIGHTS</small><strong>Happy<br><em>Diwali</em></strong><small>LIGHT · JOY · NEW BEGINNINGS</small></div></div><div class="home-slide-copy"><span>DESIGN 01</span><h3>A Traditional Diwali Wish</h3><p>A warm festive design with timeless wishes.</p><b>PERSONALISE THIS CARD ↗</b></div></a>
-          <a class="home-slide" href="cards/diwali-wishes-02.html"><div class="home-slide-art night"><div class="home-slide-mini"><small>A SKY FULL OF WISHES</small><strong>Happy<br><em>Diwali</em></strong><small>✦　✧　✦</small></div></div><div class="home-slide-copy"><span>DESIGN 02</span><h3>A Night of a Thousand Lights</h3><p>A midnight palette with a little sparkle.</p><b>PERSONALISE THIS CARD ↗</b></div></a>
-          <a class="home-slide" href="cards/diwali-wishes-03.html"><div class="home-slide-art floral"><div class="home-slide-mini"><small>WITH LOVE & LIGHT</small><strong>Happy<br><em>Diwali</em></strong><small>❀　✧　❀</small></div></div><div class="home-slide-copy"><span>DESIGN 03</span><h3>A Little Diwali, A Lot of Love</h3><p>A soft ivory-and-terracotta greeting.</p><b>PERSONALISE THIS CARD ↗</b></div></a>
-          <a class="home-slide" href="cards/holi-wishes.html"><div class="home-slide-art holi"><div class="home-slide-mini"><small>A FESTIVAL OF COLOURS</small><strong>Happy<br><em>Holi</em></strong><small>COLOUR · JOY · TOGETHERNESS</small></div></div><div class="home-slide-copy"><span>DESIGN 04</span><h3>A Splash of Happiness</h3><p>A bright, playful greeting full of colour.</p><b>PERSONALISE THIS CARD ↗</b></div></a>
-          <a class="home-slide" href="cards/raksha-bandhan.html"><div class="home-slide-art rakhi"><div class="home-slide-mini"><small>A BOND THAT LASTS FOREVER</small><strong>Happy<br><em>Rakhi</em></strong><small>SIBLINGS · MEMORIES · FOREVER</small></div></div><div class="home-slide-copy"><span>DESIGN 05</span><h3>A Thread of Love</h3><p>A heartfelt wish celebrating sibling bonds.</p><b>PERSONALISE THIS CARD ↗</b></div></a>
-        
-          <a class="home-slide" aria-hidden="true" tabindex="-1" href="cards/diwali-wishes.html"><div class="home-slide-art classic"><div class="home-slide-mini"><small>THE FESTIVAL OF LIGHTS</small><strong>Happy<br><em>Diwali</em></strong><small>LIGHT · JOY · NEW BEGINNINGS</small></div></div><div class="home-slide-copy"><span>DESIGN 01</span><h3>A Traditional Diwali Wish</h3><p>A warm festive design with timeless wishes.</p><b>PERSONALISE THIS CARD ↗</b></div></a>
-          <a class="home-slide" aria-hidden="true" tabindex="-1" href="cards/diwali-wishes-02.html"><div class="home-slide-art night"><div class="home-slide-mini"><small>A SKY FULL OF WISHES</small><strong>Happy<br><em>Diwali</em></strong><small>✦　✧　✦</small></div></div><div class="home-slide-copy"><span>DESIGN 02</span><h3>A Night of a Thousand Lights</h3><p>A midnight palette with a little sparkle.</p><b>PERSONALISE THIS CARD ↗</b></div></a>
-          <a class="home-slide" aria-hidden="true" tabindex="-1" href="cards/diwali-wishes-03.html"><div class="home-slide-art floral"><div class="home-slide-mini"><small>WITH LOVE & LIGHT</small><strong>Happy<br><em>Diwali</em></strong><small>❀　✧　❀</small></div></div><div class="home-slide-copy"><span>DESIGN 03</span><h3>A Little Diwali, A Lot of Love</h3><p>A soft ivory-and-terracotta greeting.</p><b>PERSONALISE THIS CARD ↗</b></div></a>
-          <a class="home-slide" aria-hidden="true" tabindex="-1" href="cards/holi-wishes.html"><div class="home-slide-art holi"><div class="home-slide-mini"><small>A FESTIVAL OF COLOURS</small><strong>Happy<br><em>Holi</em></strong><small>COLOUR · JOY · TOGETHERNESS</small></div></div><div class="home-slide-copy"><span>DESIGN 04</span><h3>A Splash of Happiness</h3><p>A bright, playful greeting full of colour.</p><b>PERSONALISE THIS CARD ↗</b></div></a>
-          <a class="home-slide" aria-hidden="true" tabindex="-1" href="cards/raksha-bandhan.html"><div class="home-slide-art rakhi"><div class="home-slide-mini"><small>A BOND THAT LASTS FOREVER</small><strong>Happy<br><em>Rakhi</em></strong><small>SIBLINGS · MEMORIES · FOREVER</small></div></div><div class="home-slide-copy"><span>DESIGN 05</span><h3>A Thread of Love</h3><p>A heartfelt wish celebrating sibling bonds.</p><b>PERSONALISE THIS CARD ↗</b></div></a>
+        <div class="fy-hero-media">
+          <div class="fy-photo-frame">
+            <img src="assets/hero-stationery.jpg" alt="Folded cream greeting card, wax-sealed cotton envelope, fountain pen, and eucalyptus sprig on warm linen" width="800" height="600">
+          </div>
+          <div class="fy-photo-caption">
+            <span>Just because</span>
+            <strong>“Saw this and thought of you today.”</strong>
+          </div>
         </div>
       </div>
     </section>
 
-    <section class="section" id="how-it-works">
-      <div class="section-heading">
-        <div><span class="eyebrow">IT’S PRETTY SIMPLE</span><h2>Make it yours. Send it off.</h2></div>
-        <p>No design skills needed. Just a few minutes and someone in mind.</p>
-      </div>
-      <div class="how-grid">
-        <article class="how-step"><span class="how-number">01 / CHOOSE</span><span class="how-icon material-symbols-outlined" aria-hidden="true">auto_awesome</span><h3>Choose a design</h3><p>Start with the card that feels right for the person.</p></article>
-        <article class="how-step"><span class="how-number">02 / PERSONALISE</span><span class="how-icon material-symbols-outlined" aria-hidden="true">edit_note</span><h3>Make it yours</h3><p>Write the message you’d send them anyway. Add a photo if you like.</p></article>
-        <article class="how-step"><span class="how-number">03 / SHARE</span><span class="how-icon material-symbols-outlined" aria-hidden="true">send</span><h3>Send some joy</h3><p>Send the link. Let them know you were thinking of them.</p></article>
+    <!-- Promise Strip -->
+    <section class="fy-promises" aria-label="Why send with For You">
+      <div class="fy-container fy-promises-grid">
+        <div class="fy-promise">
+          <span class="material-symbols-outlined" aria-hidden="true">auto_awesome</span>
+          <div>
+            <strong>Ready-made or fully custom</strong>
+            <span>Send a quick illustrated wish or write a multi-section keepsake letter.</span>
+          </div>
+        </div>
+        <div class="fy-promise">
+          <span class="material-symbols-outlined" aria-hidden="true">photo_library</span>
+          <div>
+            <strong>Your words &amp; favourite photos</strong>
+            <span>Add dates, personal notes, and memories that feel genuinely yours.</span>
+          </div>
+        </div>
+        <div class="fy-promise">
+          <span class="material-symbols-outlined" aria-hidden="true">qr_code_2</span>
+          <div>
+            <strong>Instant link &amp; QR code</strong>
+            <span>No app or account required for you or the person opening it.</span>
+          </div>
+        </div>
       </div>
     </section>
 
-    <section class="closing">
-      <div><span class="eyebrow">GO ON, MAKE SOMEONE’S DAY</span><h2>Got someone in mind?</h2><p>There’s a card waiting to become their card.</p></div>
-      <a class="button-main" href="cards/diwali-wishes.html">Create a greeting <span aria-hidden="true">↗</span></a>
+    <!-- Occasions -->
+    <section class="fy-section" id="occasions">
+      <div class="fy-container">
+        <div class="fy-section-head">
+          <div>
+            <span class="fy-eyebrow">Start with a reason</span>
+            <h2>What’s the occasion?</h2>
+          </div>
+          <p>Big milestones, festive mornings, or no particular day at all. Start with the moment you want to celebrate.</p>
+        </div>
+
+        <div class="fy-occasions-grid">
+          <a class="fy-occasion is-ready" href="wishes.html#birthday">
+            <span class="fy-occasion-icon material-symbols-outlined" aria-hidden="true">cake</span>
+            <span class="fy-occasion-body">
+              <strong>Birthday</strong>
+              <span class="fy-occasion-meta"><i></i>Ready to send</span>
+            </span>
+            <span class="fy-occasion-arrow" aria-hidden="true">→</span>
+          </a>
+
+          <a class="fy-occasion is-ready" href="wishes.html#festivals">
+            <span class="fy-occasion-icon material-symbols-outlined" aria-hidden="true">wb_twilight</span>
+            <span class="fy-occasion-body">
+              <strong>Festivals</strong>
+              <span class="fy-occasion-meta"><i></i>5 designs ready</span>
+            </span>
+            <span class="fy-occasion-arrow" aria-hidden="true">→</span>
+          </a>
+
+          <a class="fy-occasion" href="wishes.html#love-notes">
+            <span class="fy-occasion-icon material-symbols-outlined" aria-hidden="true">favorite</span>
+            <span class="fy-occasion-body">
+              <strong>Love notes</strong>
+              <span class="fy-occasion-meta"><i></i>Coming soon</span>
+            </span>
+            <span class="fy-occasion-arrow" aria-hidden="true">→</span>
+          </a>
+
+          <a class="fy-occasion" href="wishes.html#anniversary">
+            <span class="fy-occasion-icon material-symbols-outlined" aria-hidden="true">celebration</span>
+            <span class="fy-occasion-body">
+              <strong>Anniversary</strong>
+              <span class="fy-occasion-meta"><i></i>Coming soon</span>
+            </span>
+            <span class="fy-occasion-arrow" aria-hidden="true">→</span>
+          </a>
+
+          <a class="fy-occasion" href="wishes.html#thank-you">
+            <span class="fy-occasion-icon material-symbols-outlined" aria-hidden="true">volunteer_activism</span>
+            <span class="fy-occasion-body">
+              <strong>Thank you</strong>
+              <span class="fy-occasion-meta"><i></i>Coming soon</span>
+            </span>
+            <span class="fy-occasion-arrow" aria-hidden="true">→</span>
+          </a>
+
+          <a class="fy-occasion" href="wishes.html#wedding">
+            <span class="fy-occasion-icon material-symbols-outlined" aria-hidden="true">diversity_1</span>
+            <span class="fy-occasion-body">
+              <strong>Wedding</strong>
+              <span class="fy-occasion-meta"><i></i>Coming soon</span>
+            </span>
+            <span class="fy-occasion-arrow" aria-hidden="true">→</span>
+          </a>
+        </div>
+      </div>
+    </section>
+
+    <!-- Featured Card Collection -->
+    <section class="fy-section fy-section--sage" id="designs">
+      <div class="fy-container">
+        <div class="fy-section-head">
+          <div>
+            <span class="fy-eyebrow">The For You collection</span>
+            <h2>A card for every <em>little moment.</em></h2>
+          </div>
+          <p>Browse our ready-made greeting cards. Filter by occasion, pick a style, and personalise it in seconds.</p>
+        </div>
+
+        <div class="fy-collection-toolbar">
+          <div class="fy-filters" role="group" aria-label="Filter card designs">
+            <button class="fy-filter-btn is-active" type="button" data-filter="all">All (6)</button>
+            <button class="fy-filter-btn" type="button" data-filter="festival">Festivals (5)</button>
+            <button class="fy-filter-btn" type="button" data-filter="birthday">Birthday (1)</button>
+          </div>
+
+          <div class="fy-carousel-controls" aria-label="Scroll card collection">
+            <button class="fy-arrow-btn" type="button" id="cards-prev" aria-label="Previous cards">
+              <span class="material-symbols-outlined" aria-hidden="true">arrow_back</span>
+            </button>
+            <button class="fy-arrow-btn" type="button" id="cards-next" aria-label="Next cards">
+              <span class="material-symbols-outlined" aria-hidden="true">arrow_forward</span>
+            </button>
+          </div>
+        </div>
+
+        <div class="fy-cards-track" id="cards-track">
+          <a class="fy-card" data-category="birthday" href="cards/birthday-wishes.html">
+            <div class="fy-card-art fy-theme-birthday">
+              <div class="fy-card-mini">
+                <small>A day to shine</small>
+                <strong>Happy<br><em>Birthday!</em></strong>
+                <small>Wishes · Surprise · Joy</small>
+              </div>
+            </div>
+            <div class="fy-card-copy">
+              <span class="fy-card-tag">Birthday · Interactive</span>
+              <h3>A Birthday Surprise</h3>
+              <p>A heartfelt birthday journey with warm wishes and a surprise gift reveal.</p>
+              <span class="fy-card-link">Open this card <span aria-hidden="true">↗</span></span>
+            </div>
+          </a>
+
+          <a class="fy-card" data-category="festival" href="cards/diwali-wishes.html">
+            <div class="fy-card-art fy-theme-classic">
+              <div class="fy-card-mini">
+                <small>Festival of lights</small>
+                <strong>Happy<br><em>Diwali</em></strong>
+                <small>Light · Joy · Peace</small>
+              </div>
+            </div>
+            <div class="fy-card-copy">
+              <span class="fy-card-tag">Diwali · Classic</span>
+              <h3>A Traditional Diwali Wish</h3>
+              <p>A warm festive design paired with timeless wishes for home and family.</p>
+              <span class="fy-card-link">Personalise this card <span aria-hidden="true">↗</span></span>
+            </div>
+          </a>
+
+          <a class="fy-card" data-category="festival" href="cards/diwali-wishes-02.html">
+            <div class="fy-card-art fy-theme-night">
+              <div class="fy-card-mini">
+                <small>A sky full of wishes</small>
+                <strong>Happy<br><em>Diwali</em></strong>
+                <small>✦　✧　✦</small>
+              </div>
+            </div>
+            <div class="fy-card-copy">
+              <span class="fy-card-tag">Diwali · Midnight</span>
+              <h3>A Night of a Thousand Lights</h3>
+              <p>A deep midnight palette with a subtle sparkle and modern festive mood.</p>
+              <span class="fy-card-link">Personalise this card <span aria-hidden="true">↗</span></span>
+            </div>
+          </a>
+
+          <a class="fy-card" data-category="festival" href="cards/diwali-wishes-03.html">
+            <div class="fy-card-art fy-theme-floral">
+              <div class="fy-card-mini">
+                <small>With love &amp; light</small>
+                <strong>Happy<br><em>Diwali</em></strong>
+                <small>❀　✧　❀</small>
+              </div>
+            </div>
+            <div class="fy-card-copy">
+              <span class="fy-card-tag">Diwali · Floral</span>
+              <h3>A Little Diwali, A Lot of Love</h3>
+              <p>A soft ivory-and-terracotta greeting crafted for close friends and loved ones.</p>
+              <span class="fy-card-link">Personalise this card <span aria-hidden="true">↗</span></span>
+            </div>
+          </a>
+
+          <a class="fy-card" data-category="festival" href="cards/holi-wishes.html">
+            <div class="fy-card-art fy-theme-holi">
+              <div class="fy-card-mini">
+                <small>Festival of colours</small>
+                <strong>Happy<br><em>Holi</em></strong>
+                <small>Colour · Joy · Laughter</small>
+              </div>
+            </div>
+            <div class="fy-card-copy">
+              <span class="fy-card-tag">Holi · Vibrant</span>
+              <h3>A Splash of Happiness</h3>
+              <p>A bright, playful greeting full of colour, laughter, and togetherness.</p>
+              <span class="fy-card-link">Personalise this card <span aria-hidden="true">↗</span></span>
+            </div>
+          </a>
+
+          <a class="fy-card" data-category="festival" href="cards/raksha-bandhan.html">
+            <div class="fy-card-art fy-theme-rakhi">
+              <div class="fy-card-mini">
+                <small>A lasting bond</small>
+                <strong>Happy<br><em>Rakhi</em></strong>
+                <small>Siblings · Memories</small>
+              </div>
+            </div>
+            <div class="fy-card-copy">
+              <span class="fy-card-tag">Raksha Bandhan</span>
+              <h3>A Thread of Love</h3>
+              <p>A heartfelt wish celebrating shared memories and the bond between siblings.</p>
+              <span class="fy-card-link">Personalise this card <span aria-hidden="true">↗</span></span>
+            </div>
+          </a>
+        </div>
+
+        <div class="fy-collection-footer">
+          <p>Want to explore every occasion in one view?</p>
+          <a class="fy-btn fy-btn-secondary" href="wishes.html">Browse full card library <span aria-hidden="true">→</span></a>
+        </div>
+      </div>
+    </section>
+
+    <!-- Custom Letter Spotlight -->
+    <section class="fy-section fy-section--surface" id="custom-letter">
+      <div class="fy-container fy-split">
+        <div class="fy-photo-frame">
+          <img src="assets/custom-letter-story.jpg" alt="Open stitched cotton notebook with blank vintage instant-film photo frames, dried lavender, and envelopes tied with terracotta ribbon" width="800" height="600">
+        </div>
+
+        <div class="fy-split-copy">
+          <span class="fy-eyebrow">Beyond a single card</span>
+          <h2>Turn your memories into a <em>keepsake letter.</em></h2>
+          <p>When a short wish isn’t enough, build a custom long-scroll digital letter. Layer your story section by section, attach favourite photos, and send a private link they can revisit anytime.</p>
+          <ul class="fy-feature-list">
+            <li>
+              <span class="material-symbols-outlined" aria-hidden="true">edit_note</span>
+              <span>Add multiple chapters, inside jokes, dates, and heartfelt sign-offs.</span>
+            </li>
+            <li>
+              <span class="material-symbols-outlined" aria-hidden="true">imagesmode</span>
+              <span>Include personal photos to make the letter feel unmistakably yours.</span>
+            </li>
+            <li>
+              <span class="material-symbols-outlined" aria-hidden="true">link</span>
+              <span>Generate a single clean link to share over WhatsApp, text, or email.</span>
+            </li>
+          </ul>
+          <a class="fy-btn fy-btn-primary" href="custom-letter.html">Start writing a custom letter <span aria-hidden="true">↗</span></a>
+        </div>
+      </div>
+    </section>
+
+    <!-- How It Works -->
+    <section class="fy-section" id="how-it-works">
+      <div class="fy-container">
+        <div class="fy-section-head">
+          <div>
+            <span class="fy-eyebrow">It’s pretty simple</span>
+            <h2>Make it yours. Send it off.</h2>
+          </div>
+          <p>No design skills required. Just a quiet minute and someone worth writing to.</p>
+        </div>
+
+        <div class="fy-steps">
+          <article class="fy-step">
+            <span class="fy-step-num">01 / Choose</span>
+            <div><span class="material-symbols-outlined" aria-hidden="true">style</span></div>
+            <h3>Pick a design</h3>
+            <p>Start with a ready-made greeting card or open the blank custom letter studio.</p>
+          </article>
+          <article class="fy-step">
+            <span class="fy-step-num">02 / Personalise</span>
+            <div><span class="material-symbols-outlined" aria-hidden="true">draw</span></div>
+            <h3>Write from the heart</h3>
+            <p>Add their name, the message you’d send anyway, and a photo if you’d like.</p>
+          </article>
+          <article class="fy-step">
+            <span class="fy-step-num">03 / Share</span>
+            <div><span class="material-symbols-outlined" aria-hidden="true">send</span></div>
+            <h3>Send some joy</h3>
+            <p>Copy your private link or share the QR code so they can open it on any device.</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- Closing CTA -->
+    <section class="fy-closing">
+      <div class="fy-container">
+        <div class="fy-closing-panel">
+          <div>
+            <span class="fy-eyebrow">Go on, make someone’s day</span>
+            <h2>Got someone <em>in mind?</em></h2>
+            <p>There’s a blank page and a curated card collection waiting to become theirs.</p>
+          </div>
+          <div class="fy-closing-actions">
+            <a class="fy-btn fy-btn-cream" href="custom-letter.html">Write a custom letter <span aria-hidden="true">↗</span></a>
+            <a class="fy-btn fy-btn-ghost-light" href="wishes.html">Browse all cards</a>
+          </div>
+        </div>
+      </div>
     </section>
   </main>
 
   <div id="footer-container"></div>
+
   <script src="common.js"></script>
   <script src="notify.js" defer></script>
+  <script>
+    (() => {
+      const track = document.getElementById('cards-track');
+      const prevBtn = document.getElementById('cards-prev');
+      const nextBtn = document.getElementById('cards-next');
+      const filterBtns = Array.from(document.querySelectorAll('.fy-filter-btn'));
+      const cards = track ? Array.from(track.querySelectorAll('.fy-card')) : [];
+
+      if (!track || !prevBtn || !nextBtn) return;
+
+      const updateArrows = () => {
+        const scrollable = track.scrollWidth > track.clientWidth + 4;
+        const maxScroll = Math.max(0, track.scrollWidth - track.clientWidth - 4);
+        prevBtn.disabled = !scrollable || track.scrollLeft <= 2;
+        nextBtn.disabled = !scrollable || track.scrollLeft >= maxScroll;
+      };
+
+      const getStep = () => {
+        const visible = cards.find((c) => !c.hidden);
+        return visible ? visible.getBoundingClientRect().width + 20 : 320;
+      };
+
+      prevBtn.addEventListener('click', () => {
+        track.scrollBy({ left: -getStep(), behavior: 'smooth' });
+      });
+
+      nextBtn.addEventListener('click', () => {
+        track.scrollBy({ left: getStep(), behavior: 'smooth' });
+      });
+
+      filterBtns.forEach((btn) => {
+        btn.addEventListener('click', () => {
+          const filter = btn.dataset.filter;
+          filterBtns.forEach((b) => b.classList.toggle('is-active', b === btn));
+          cards.forEach((card) => {
+            card.hidden = filter !== 'all' && card.dataset.category !== filter;
+          });
+          track.scrollLeft = 0;
+          updateArrows();
+          requestAnimationFrame(updateArrows);
+        });
+      });
+
+      track.addEventListener('scroll', updateArrows, { passive: true });
+      window.addEventListener('resize', updateArrows);
+      updateArrows();
+    })();
+  </script>
 </body>
 </html>
