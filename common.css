@@ -679,17 +679,24 @@ pre, code {
 
 @media (max-width: 560px) {
   .for-you-mascot {
-    right: 14px;
-    bottom: 14px;
+    right: 12px;
+    bottom: 12px;
   }
 
   .for-you-mascot__button {
-    width: 46px;
-    height: 46px;
+    width: 42px;
+    height: 42px;
+    opacity: 0.9;
+  }
+
+  .for-you-mascot__button:hover,
+  .for-you-mascot__button:focus-visible,
+  .for-you-mascot__button[aria-expanded="true"] {
+    opacity: 1;
   }
 
   .for-you-mascot__message {
-    max-width: 195px;
+    max-width: 190px;
     font-size: 12px;
   }
 }
