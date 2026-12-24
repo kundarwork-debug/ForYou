@@ -2,3 +2,6 @@
 
 /* Transitional links for pages still served by the original site. */
 .legacy-page-notice{padding-top:clamp(70px,10vw,130px);min-height:55vh}.legacy-page-notice h1{font:600 clamp(38px,6vw,64px) var(--serif);margin:14px 0}.legacy-page-notice>p:not(.eyebrow){max-width:560px;color:var(--muted);line-height:1.8}.legacy-page-notice .legacy-caption{margin-top:30px;font-size:12px}
+
+/* Use the original For You shared header/footer system in the React shell. */
+.site-header{height:auto;min-height:0;padding:0;display:block;background:transparent;border:0;border-bottom:0;box-shadow:none}.site-footer{display:block;justify-content:initial;gap:initial;padding:64px 0 0;border-top:1px solid var(--fy-line);background:var(--fy-surface-tint)}
